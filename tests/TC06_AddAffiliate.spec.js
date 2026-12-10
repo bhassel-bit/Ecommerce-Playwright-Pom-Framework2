@@ -1,0 +1,20 @@
+const { test, expect } = require('@playwright/test');
+const { HomePage } = require('../pages/HomePage');
+const { LoginPage } = require('../pages/LoginPage');
+const { AccountPage } = require('../pages/AccountPage');
+const { AffiliatePage } = require('../pages/AffiliatePage');
+const { credentials } = require('../utils/credentials');
+test('TC06_AddAffiliate @regression', async ({ page }) => {
+    const home = new HomePage(page);
+    const login = new LoginPage(page);
+    const account = new AccountPage(page);
+    const affiliate = new AffiliatePage(page);
+    const { username, password } = credentials();
+    await home.goto();
+    await home.openLogin();
+    await login.login(username, password);
+    await expect(account.heading).toHaveText('My Account');
+    await account.openAffiliate();
+    await affiliate.submit({ company: 'CloudBerry', website: 'cloudberry.services', taxId: '12345', payee: 'Brook Hassel' });
+    await expect(affiliate.success).toContainText('Success');
+});

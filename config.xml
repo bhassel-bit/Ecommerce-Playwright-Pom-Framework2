@@ -1,0 +1,24 @@
+<project>
+  <description>Day 31 CloudBerry Playwright POM — Brook Hassel</description>
+  <keepDependencies>false</keepDependencies>
+  <properties><hudson.model.ParametersDefinitionProperty><parameterDefinitions><hudson.model.ChoiceParameterDefinition>
+    <name>SUITE</name><description>Select test suite</description><choices class="java.util.Arrays$ArrayList"><a class="string-array"><string>smoke</string><string>regression</string><string>sanity</string><string>datadriven</string></a></choices>
+  </hudson.model.ChoiceParameterDefinition></parameterDefinitions></hudson.model.ParametersDefinitionProperty></properties>
+  <scm class="hudson.plugins.git.GitSCM" plugin="git"><configVersion>2</configVersion><userRemoteConfigs><hudson.plugins.git.UserRemoteConfig><url>https://github.com/bhassel-bit/Ecommerce-Playwright-Pom-Framework.git</url></hudson.plugins.git.UserRemoteConfig></userRemoteConfigs><branches><hudson.plugins.git.BranchSpec><name>*/main</name></hudson.plugins.git.BranchSpec></branches><doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations><submoduleCfg class="empty-list"/><extensions/></scm>
+  <canRoam>true</canRoam><disabled>false</disabled><triggers/><concurrentBuild>false</concurrentBuild>
+  <builders><hudson.tasks.BatchFile><command>@echo off
+cd /d "%WORKSPACE%"
+call npm ci
+if errorlevel 1 exit /b 1
+call npx playwright install chromium firefox webkit msedge
+if errorlevel 1 exit /b 1
+set CI=true
+if /i "%SUITE%"=="smoke" goto smoke
+if not defined TEST_EMAIL exit /b 1
+if not defined TEST_PASSWORD exit /b 1
+call npm run %SUITE%
+exit /b %ERRORLEVEL%
+:smoke
+call npx playwright test TC01_LaunchApplication TC03_AddToCart --reporter=line --workers=1
+exit /b %ERRORLEVEL%</command></hudson.tasks.BatchFile></builders><publishers/><buildWrappers/>
+</project>

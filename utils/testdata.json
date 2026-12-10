@@ -1,0 +1,29 @@
+
+{
+    "Sheet1": [
+        {
+            "testName": "Valid Login",
+            "expectedResult": "success"
+        },
+        {
+            "testName": "Invalid Email",
+            "username": "invalid@example.com",
+            "expectedResult": "failure"
+        },
+        {
+            "testName": "Invalid Password",
+            "password": "InvalidPassword123",
+            "expectedResult": "failure"
+        },
+        {
+            "testName": "Empty Email",
+            "username": "",
+            "expectedResult": "failure"
+        },
+        {
+            "testName": "Empty Password",
+            "password": "",
+            "expectedResult": "failure"
+        }
+    ]
+}

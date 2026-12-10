@@ -1,0 +1,23 @@
+const { test, expect } = require('@playwright/test');
+const { HomePage } = require('../pages/HomePage');
+const { LoginPage } = require('../pages/LoginPage');
+const { AccountPage } = require('../pages/AccountPage');
+const { CategoryPage } = require('../pages/CategoryPage');
+const { ProductPage } = require('../pages/ProductPage');
+const { credentials } = require('../utils/credentials');
+test('TC05_AddToWishList @regression', async ({ page }) => {
+    const home = new HomePage(page);
+    const login = new LoginPage(page);
+    const account = new AccountPage(page);
+    const category = new CategoryPage(page);
+    const product = new ProductPage(page);
+    const { username, password } = credentials();
+    await home.goto();
+    await home.openLogin();
+    await login.login(username, password);
+    await expect(account.heading).toHaveText('My Account');
+    await home.openAllLaptopsAndNotebooks();
+    await category.selectHP();
+    await product.addToWishlist();
+    await expect(product.success).toContainText('Success');
+});

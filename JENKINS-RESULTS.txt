@@ -1,0 +1,12 @@
+Cloudberry-Playwright-Day31 | Build #2 | SUITE=regression
+Source: Jenkins build.xml and console log
+Revision: ab2d0aa2c589d72fce23b5be117cd1032a065163
+Started: 2026-12-10 16:18:18 CST
+Completed: 2026-12-10 16:19:54 CST
+Chromium: 10/10
+Firefox: 10/10
+Edge: 10/10
+WebKit: 10/10
+40 passed (1.4m)
+Finished: SUCCESS
+Build duration: 95999 milliseconds
